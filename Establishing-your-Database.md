@@ -1,6 +1,6 @@
 ## Users Table
 ```
-`create table users
+create table users
 (
     id                   int auto_increment
         primary key,
