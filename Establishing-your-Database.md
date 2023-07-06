@@ -1,20 +1,23 @@
 ## Users Table
-The table named "users" has the following columns:
-
-    * "id": An auto-incrementing integer column that serves as the primary key.
-    * "username": A string column with a maximum length of 50 characters, which cannot be null.
-    * "email": A string column with a maximum length of 255 characters, which cannot be null.
-    * "password": A string column with a maximum length of 255 characters, which cannot be null.
-    * "created_at": A timestamp column that defaults to the current timestamp when a new row is inserted. It can be null.
-    * "role": A string column with a maximum length of 255 characters, which defaults to 'user' and cannot be null.
-    * "health_focus": An enumeration column that can have values of 'healthy', 'weight_loss', or 'athlete'. It defaults to 'healthy' and cannot be null.
-    * "dietary_restrictions": An enumeration column that can have values of 'Unrestricted', 'Vegetarian', 'Vegan', 'Nut Allergy', 'Lactose Intolerance', or 'Other'. It defaults to 'Unrestricted' and cannot be null.
-    * "biological_sex": An enumeration column that can have values of 'male' or 'female'. It cannot be null.
-    * "profile_privacy": A boolean column stored as a tinyint, which defaults to 1 and can be null.
-    * "site_theme": A string column with a maximum length of 255 characters, which defaults to 'blueberry' and can be null.
-
-The table has unique constraints on both the "email" and "username" columns to ensure that no two rows can have the same values in these columns.
-`
+`create table users
+(
+    id                   int auto_increment
+        primary key,
+    username             varchar(50)                                                                                                           not null,
+    email                varchar(255)                                                                                                          not null,
+    password             varchar(255)                                                                                                          not null,
+    created_at           timestamp                                                                                   default CURRENT_TIMESTAMP null,
+    role                 varchar(255)                                                                                default 'user'            not null,
+    health_focus         enum ('healthy', 'weight_loss', 'athlete')                                                  default 'healthy'         not null,
+    dietary_restrictions enum ('Unrestricted', 'Vegetarian', 'Vegan', 'Nut Allergy', 'Lactose Intolerance', 'Other') default 'Unrestricted'    not null,
+    biological_sex       enum ('male', 'female')                                                                                               not null,
+    profile_privacy      tinyint(1)                                                                                  default 1                 null,
+    site_theme           varchar(255)                                                                                default 'blueberry'       null,
+    constraint email
+        unique (email),
+    constraint username
+        unique (username)
+);`
 create table users
 (
     id                   int auto_increment
@@ -34,18 +37,8 @@ create table users
     constraint username
         unique (username)
 );
-`
 
-
-
-
-
-
-
-
-
-
-
+The "users" table is designed to store information about users in a system. Each user is assigned a unique identifier ("id") that automatically increments for new entries. The table includes columns for the user's username, email, and password, all of which are required fields. The "created_at" column is a timestamp that records the date and time when the user's entry is created, with a default value set to the current timestamp. The "role" column determines the user's role and is set to 'user' by default. The "health_focus" column specifies the user's health goal, with options including 'healthy', 'weight_loss', or 'athlete', defaulting to 'healthy'. The "dietary_restrictions" column indicates any dietary restrictions the user may have, such as 'Vegetarian', 'Vegan', 'Nut Allergy', 'Lactose Intolerance', or 'Other', with 'Unrestricted' as the default value. The user's biological sex is recorded in the "biological_sex" column, which can have values of 'male' or 'female'. The "profile_privacy" column is a boolean value that determines whether the user's profile is private or public, with a default value of 1 (private) and the option to be null. Lastly, the "site_theme" column allows customization of the user's site theme, with a default value of 'blueberry' and the option to be null. Unique constraints are applied to the "email" and "username" columns to ensure their values are unique across the table, preventing duplication of user accounts.
 
 create table ac_focus
 (
